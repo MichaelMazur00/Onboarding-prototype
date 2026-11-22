@@ -1683,9 +1683,6 @@
   }
 
   shRun.addEventListener('click', () => runShell(shCommand()));
-  $('#shShowCode').addEventListener('click', () => {
-    if (!shRun.disabled) { shInput.value = shCommand(); shInput.focus(); }
-  });
   $('#shClear').addEventListener('click', () => {
     shResource.value = '';
     shMethod.value = '';
