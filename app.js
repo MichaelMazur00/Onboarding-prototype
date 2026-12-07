@@ -768,9 +768,14 @@
       completeThrough(3);
       handOverOnClose = true;
     }
+    // Line the invite up inside its own panel before the sheet rises, so it
+    // arrives already in place. scrollIntoView mid-slide also scrolled every
+    // ancestor (the sheet's clipped box, the page behind it) — the jitter.
+    const panel = inviteCard.closest('.wb__panel');
+    if (panel && panel.classList.contains('is-current')) {
+      panel.scrollTop += inviteCard.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    }
     openWorkbench();
-    requestAnimationFrame(() =>
-      inviteCard.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
   }
 
   // The Developers bar toggles the sheet; its ringed chevron turns to match.
